@@ -1,0 +1,1 @@
+An iPhone Augmentative and Alternative Communication (AAC) app for non-speaking users. The user builds a sentence by tapping ready-made words and phrases, or by typing, and the app speaks it aloud in an Arabic voice with a Saudi dialect.

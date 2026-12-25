@@ -130,7 +130,6 @@ struct ThinSlider: View {
             )
         }
         .frame(height: 30)
-        // نثبت الاتجاه هنا ونحسب العكس بأنفسنا حتى تكون الإحداثيات واضحة
         .environment(\.layoutDirection, .leftToRight)
         .accessibilityElement()
         .accessibilityLabel(label)
@@ -146,7 +145,6 @@ struct ThinSlider: View {
 }
 
 extension View {
-    /// Liquid Glass في iOS 26، وخلفية بسيطة في الإصدارات الأقدم
     @ViewBuilder
     func glass(in shape: some Shape, tint: Color? = nil) -> some View {
         if #available(iOS 26.0, *) {

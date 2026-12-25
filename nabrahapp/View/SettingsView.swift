@@ -18,7 +18,7 @@ struct SettingsView: View {
                 VStack(spacing: 16) {
                     header
 
-                    ExpandableCard(title: "صوت",
+                    ExpandableCard(title: "الصوت",
                                    isExpanded: viewModel.expandedSection == .sound,
                                    onToggle: { viewModel.toggle(.sound) }) {
                         SoundCardContent(viewModel: viewModel.sound)

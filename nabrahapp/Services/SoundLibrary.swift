@@ -10,7 +10,6 @@ final class FileSoundLibrary: SoundLibrary {
     private var player: AVAudioPlayer?
     private let folder = URL.applicationSupportDirectory.appending(path: "Sounds")
 
-    /// ينسخ الملف الأصلي إلى داخل التطبيق، فيبقى حتى لو حذفه المستخدم من "الملفات"
     func importSound(from url: URL) throws -> AlertSound {
         let hasAccess = url.startAccessingSecurityScopedResource()
         defer { if hasAccess { url.stopAccessingSecurityScopedResource() } }

@@ -5,7 +5,11 @@ import Observation
 @Observable
 final class HomeViewModel {
 
-    private let speechService = SpeechService()
+    private let speechService: SpeechService
+
+    init(speechService: SpeechService) {
+        self.speechService = speechService
+    }
 
     var message: String = ""
     var selectedTone: SpeechTone = .normal

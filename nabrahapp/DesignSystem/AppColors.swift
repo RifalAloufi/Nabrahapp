@@ -36,6 +36,10 @@ enum AppColors {
     static let backgroundMiddle = Color(.backgroundMiddle)
     static let cardSurface = Color(.cardSurface)
 
+    // MARK: - Settings
+    static let settingsHighlight = brandPrimary.opacity(0.08)
+    static let settingsBorder = Color(uiColor: .separator)
+
     // MARK: - Text Colors
 
     static let primaryText = brandPrimary

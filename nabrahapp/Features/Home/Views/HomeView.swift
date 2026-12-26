@@ -7,7 +7,7 @@ struct HomeView: View {
     @State private var showSaveConfirmation = false
     @State private var restoreInputFocus = false
     @State private var showSaveError = false
-    @State private var viewModel = HomeViewModel()
+    @State private var viewModel: HomeViewModel
 
     @FocusState private var isInputFocused: Bool
 
@@ -18,6 +18,18 @@ struct HomeView: View {
 
     let onSettingsTap: () -> Void
     let onGreetingTap: () -> Void
+
+    init(
+        onSettingsTap: @escaping () -> Void,
+        onGreetingTap: @escaping () -> Void,
+        speechService: SpeechService? = nil
+    ) {
+        self.onSettingsTap = onSettingsTap
+        self.onGreetingTap = onGreetingTap
+        _viewModel = State(initialValue: HomeViewModel(
+            speechService: speechService ?? SpeechService()
+        ))
+    }
 
     private var isMessageSaved: Bool {
         let text = viewModel.message.trimmingCharacters(
@@ -31,7 +43,10 @@ struct HomeView: View {
         VStack(spacing: AppSpacing.xl) {
 
             HomeHeaderView(
-                onSettingsTap: onSettingsTap,
+                onSettingsTap: {
+                    isInputFocused = false
+                    onSettingsTap()
+                },
                 onGreetingTap: onGreetingTap
             )
 
@@ -108,7 +123,7 @@ struct HomeView: View {
         .alert("تعذر نطق العبارة", isPresented: $showSpeechError) {
             Button("تم", role: .cancel) {}
         } message: {
-            Text("تأكد من تشغيل محرك الصوت، ثم حاول مرة أخرى.")
+            Text("تأكد من توفر صوت عربي على الجهاز، ثم حاول مرة أخرى.")
         }
     }
     // TODO: UX - Validate direct unbookmarking

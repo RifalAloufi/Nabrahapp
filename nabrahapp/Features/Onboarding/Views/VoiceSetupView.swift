@@ -2,18 +2,13 @@ import SwiftUI
 
 struct VoiceSetupView: View {
 
-    enum VoiceType: String {
-        case female
-        case male
-    }
-
-    @State private var selectedVoice: VoiceType?
+    @State private var selectedVoice: VoiceGender?
     @State private var voiceVolume: Double = 0.8
     @State private var speechSpeed: Double = 0.5
 
-    let onStart: (VoiceType, Double, Double) -> Void
+    let onStart: (VoiceGender, Double, Double) -> Void
 
-    var onPreview: ((VoiceType, Double, Double) -> Void)? = nil
+    var onPreview: ((VoiceGender, Double, Double) -> Void)? = nil
 
     var body: some View {
 
@@ -73,7 +68,7 @@ struct VoiceSetupView: View {
 
     private func voiceOption(
         title: LocalizedStringKey,
-        voice: VoiceType
+        voice: VoiceGender
     ) -> some View {
 
         HStack(spacing: 14) {

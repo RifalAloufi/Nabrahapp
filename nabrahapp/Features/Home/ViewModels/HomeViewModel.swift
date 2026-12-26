@@ -38,9 +38,19 @@ final class HomeViewModel {
     }
 
     func selectPhrase(_ phrase: Phrase) {
-        guard message != phrase.text else { return }
 
-        message = phrase.text
-        selectedTone = .normal
+        let text = phrase.text.trimmingCharacters(
+            in: .whitespacesAndNewlines
+        )
+
+        guard !text.isEmpty else { return }
+
+        if message.isEmpty {
+            message = text
+        } else if message.last?.isWhitespace == true {
+            message += text
+        } else {
+            message += " " + text
+        }
     }
 }

@@ -33,4 +33,23 @@ enum AppTypography {
 
     static let confirmationTitle: Font = .headline
     static let secondaryText: Font = .subheadline
+    
+    // MARK: - Onboarding
+
+    static let onboardingTitle = Font.custom(
+        bold, size: 30, relativeTo: .largeTitle
+    )
+
+    static let onboardingSubtitle = Font.custom(
+        regular, size: 20, relativeTo: .title3
+    )
+
+    static let onboardingSectionTitle = Font.custom(
+        bold, size: 25, relativeTo: .title2
+    )
+
+    static let onboardingButton = Font.custom(
+        bold, size: 24, relativeTo: .title2
+    )
+    
 }
